@@ -7,8 +7,6 @@ Original file is located at
     https://colab.research.google.com/drive/16LQmicBuu1fVdN6_OJ5zapjTRRjpuJLK
 """
 
-!pip -q install -U gradio google-genai
-
 import os
 from getpass import getpass
 

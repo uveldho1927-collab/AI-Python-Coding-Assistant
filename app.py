@@ -8,11 +8,11 @@ Original file is located at
 """
 
 import os
-from getpass import getpass
 
-GEMINI_API_KEY = getpass("Enter your Gemini API Key: ")
+API_KEY = os.getenv("GEMINI_API_KEY")
 
-os.environ["GEMINI_API_KEY"] = GEMINI_API_KEY
+if not API_KEY:
+    raise ValueError("GEMINI_API_KEY is not configured in Render!")
 
 print("Gemini API key loaded successfully!")
 
@@ -745,15 +745,6 @@ with gr.Blocks(
         inputs=None,
         outputs=console
     )
-
-
-# ==========================================
-# LAUNCH APPLICATION
-# ==========================================
-
-demo.queue()
-
-demo.launch(
     share=True,
     debug=True
 )
